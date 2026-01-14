@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>超级无敌大开门</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+            background-color: #f8f8f8;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* 主容器 */
+        .container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* 背景粒子装饰 */
+        .background-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            background-color: rgba(74, 144, 226, 0.1);
+            border-radius: 50%;
+            animation: particleFloat 10s infinite ease-in-out;
+        }
+        
+        /* 粒子样式 */
+        .particle-1 { width: 15px; height: 15px; top: 10%; left: 10%; animation-delay: 0s; }
+        .particle-2 { width: 20px; height: 20px; top: 20%; left: 80%; animation-delay: 1s; }
+        .particle-3 { width: 10px; height: 10px; top: 30%; left: 30%; animation-delay: 2s; }
+        .particle-4 { width: 25px; height: 25px; top: 40%; left: 60%; animation-delay: 3s; }
+        .particle-5 { width: 12px; height: 12px; top: 50%; left: 20%; animation-delay: 4s; }
+        .particle-6 { width: 18px; height: 18px; top: 60%; left: 70%; animation-delay: 5s; }
+        .particle-7 { width: 22px; height: 22px; top: 70%; left: 40%; animation-delay: 6s; }
+        .particle-8 { width: 16px; height: 16px; top: 80%; left: 15%; animation-delay: 7s; }
+        .particle-9 { width: 14px; height: 14px; top: 90%; left: 85%; animation-delay: 8s; }
+        .particle-10 { width: 28px; height: 28px; top: 5%; left: 50%; animation-delay: 9s; }
+        
+        /* 粒子浮动动画 */
+        @keyframes particleFloat {
+            0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.3; }
+            25% { transform: translateY(-20px) translateX(30px) scale(1.1); opacity: 0.5; }
+            50% { transform: translateY(-40px) translateX(-20px) scale(0.9); opacity: 0.4; }
+            75% { transform: translateY(-60px) translateX(40px) scale(1.2); opacity: 0.6; }
+            100% { transform: translateY(-80px) translateX(-10px) scale(1); opacity: 0.3; }
+        }
+        
+        /* 欢迎页面 */
+        .welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #4a90e2 0%, #5fa4f8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            cursor: pointer;
+        }
+        
+        .welcome-content {
+            text-align: center;
+            color: white;
+        }
+        
+        .welcome-text {
+            font-size: 64px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+            letter-spacing: 5px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+        
+        .welcome-subtext {
+            font-size: 24px;
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+            opacity: 0.9;
+            letter-spacing: 2px;
+        }
+        
+        /* 欢迎页面文字动画 */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        /* 隐藏欢迎页面 */
+        .welcome-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        /* 欢迎页面气泡装饰 */
+        .welcome-bubbles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.15);
+            animation: float 6s infinite ease-in-out;
+        }
+        
+        .bubble-1 {
+            width: 80px;
+            height: 80px;
+            bottom: -80px;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .bubble-2 {
+            width: 120px;
+            height: 120px;
+            bottom: -120px;
+            left: 30%;
+            animation-delay: 1s;
+        }
+        
+        .bubble-3 {
+            width: 60px;
+            height: 60px;
+            bottom: -60px;
+            left: 50%;
+            animation-delay: 2s;
+        }
+        
+        .bubble-4 {
+            width: 100px;
+            height: 100px;
+            bottom: -100px;
+            left: 70%;
+            animation-delay: 3s;
+        }
+        
+        .bubble-5 {
+            width: 70px;
+            height: 70px;
+            bottom: -70px;
+            left: 90%;
+            animation-delay: 4s;
+        }
+        
+        .bubble-6 {
+            width: 90px;
+            height: 90px;
+            bottom: -90px;
+            left: 20%;
+            animation-delay: 5s;
+        }
+        
+        /* 气泡浮动动画 */
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0.15;
+            }
+            50% {
+                transform: translateY(-200px) translateX(50px) scale(1.1);
+                opacity: 0.25;
+            }
+            100% {
+                transform: translateY(-400px) translateX(100px) scale(0.9);
+                opacity: 0;
+            }
+        }
+        
+        /* 游戏标题 */
+        .game-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #4a90e2;
+            text-align: center;
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+            letter-spacing: 3px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            z-index: 20;
+        }
+        
+        /* 小猫容器 */
+        .cat-container {
+            width: 250px;
+            height: 250px;
+            margin: 20px 0;
+            position: relative;
+            transition: all 0.5s ease;
+            z-index: 10;
+        }
+        
+        /* 小猫图片 */
+        .cat-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15), 0 0 30px rgba(74, 144, 226, 0.2);
+            border: 4px solid white;
+            background-color: white;
+            animation: catBreathe 3s infinite ease-in-out;
+        }
+        
+        /* 小猫呼吸动画 */
+        @keyframes catBreathe {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        
+        /* 选择按钮区域 */
+        .options {
+            display: flex;
+            gap: 25px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+            z-index: 20;
+        }
+        
+        /* 按钮样式 */
+        .option-btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #4a90e2 0%, #5fa4f8 100%);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 120px;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.4), 0 0 40px rgba(74, 144, 226, 0.2);
+            background: linear-gradient(135deg, #3a80d2 0%, #4f94e8 100%);
+        }
+        
+        .option-btn:active {
+            transform: translateY(2px) scale(0.98);
+            box-shadow: 0 2px 10px rgba(74, 144, 226, 0.3);
+        }
+        
+        /* 按钮点击波纹效果 */
+        .option-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            animation: buttonRipple 0.6s ease-out;
+        }
+        
+        @keyframes buttonRipple {
+            to {
+                transform: translate(-50%, -50%) scale(20);
+                opacity: 0;
+            }
+        }
+        
+        /* 物品图片 */
+        .item-container {
+            display: flex;
+            gap: 120px;
+            margin: 30px 0;
+            justify-content: center;
+            width: 100%;
+            z-index: 15;
+        }
+        
+        .item {
+            width: 100px;
+            height: 100px;
+            position: relative;
+            transition: all 0.3s ease;
+            animation: itemFloat 3s infinite ease-in-out alternate;
+        }
+        
+        .item:nth-child(1) {
+            animation-delay: 0s;
+        }
+        
+        .item:nth-child(2) {
+            animation-delay: 1s;
+        }
+        
+        .item:hover {
+            transform: scale(1.15) translateY(-5px);
+        }
+        
+        .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15), 0 0 20px rgba(74, 144, 226, 0.15);
+            border: 3px solid white;
+            background-color: white;
+        }
+        
+        /* 物品浮动动画 */
+        @keyframes itemFloat {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-10px) rotate(5deg);
+            }
+        }
+        
+
+        
+        /* 鱼筐 */
+        .fish-basket {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 2px solid #4a90e2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            z-index: 900;
+        }
+        
+        /* 小鱼图标 */
+        .fish-icon {
+            font-size: 30px;
+            display: inline-block;
+        }
+        
+        /* 飞行动画小鱼 */
+        .flying-fish {
+            position: fixed;
+            bottom: 50px;
+            right: 50px;
+            z-index: 950;
+            display: none;
+            transition: all 1s ease-in-out;
+        }
+        
+        /* 适配移动端 */
+        @media (max-width: 600px) {
+            /* 欢迎页面响应式 */
+            .welcome-text {
+                font-size: 36px;
+                letter-spacing: 3px;
+            }
+            
+            .welcome-subtext {
+                font-size: 18px;
+            }
+            
+            /* 游戏标题响应式 */
+            .game-title {
+                font-size: 24px;
+            }
+            
+            .cat-container {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .item-container {
+                gap: 60px;
+            }
+            
+            .item {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .option-btn {
+                padding: 10px 20px;
+                font-size: 14px;
+                min-width: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 欢迎页面 -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <!-- 背景装饰气泡 -->
+        <div class="welcome-bubbles">
+            <div class="bubble bubble-1"></div>
+            <div class="bubble bubble-2"></div>
+            <div class="bubble bubble-3"></div>
+            <div class="bubble bubble-4"></div>
+            <div class="bubble bubble-5"></div>
+            <div class="bubble bubble-6"></div>
+        </div>
+        
+        <div class="welcome-content">
+            <div class="welcome-text">萝卜or纸巾？</div>
+            <div class="welcome-subtext">点击进入游戏</div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- 背景装饰粒子 -->
+        <div class="background-particles">
+            <div class="particle particle-1"></div>
+            <div class="particle particle-2"></div>
+            <div class="particle particle-3"></div>
+            <div class="particle particle-4"></div>
+            <div class="particle particle-5"></div>
+            <div class="particle particle-6"></div>
+            <div class="particle particle-7"></div>
+            <div class="particle particle-8"></div>
+            <div class="particle particle-9"></div>
+            <div class="particle particle-10"></div>
+        </div>
+        
+        <!-- 标题文字 -->
+        <div class="game-title">萝卜or纸巾？</div>
+        
+        <!-- 小猫图片 -->
+        <div class="cat-container" id="catContainer">
+            <img src="img/xiaomao.jpg" alt="小猫" class="cat-image" id="catImage">
+        </div>
+        
+        <!-- 物品图片 -->
+        <div class="item-container">
+            <div class="item" id="carrotItem">
+                <img src="img/luobo.jpg" alt="萝卜">
+            </div>
+            <div class="item" id="tissueItem">
+                <img src="img/zhijin.jpg" alt="纸巾">
+            </div>
+        </div>
+        
+        <!-- 选择按钮 -->
+        <div class="options" id="options">
+            <button class="option-btn" data-option="carrot">萝卜</button>
+            <button class="option-btn" data-option="tissue">纸巾</button>
+        </div>
+    </div>
+    
+    <!-- 鱼筐 -->
+    <div class="fish-basket" id="fishBasket">
+        <span class="fish-icon">🐟</span>
+    </div>
+    
+    <!-- 动画小鱼 -->
+    <div class="flying-fish" id="flyingFish">
+        <span class="fish-icon">🐟</span>
+    </div>
+    
+    <script>
+        // 获取DOM元素
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const optionsElement = document.getElementById('options');
+        const catContainer = document.getElementById('catContainer');
+        const catImage = document.getElementById('catImage');
+        const carrotItem = document.getElementById('carrotItem');
+        const tissueItem = document.getElementById('tissueItem');
+        const fishBasket = document.getElementById('fishBasket');
+        const flyingFish = document.getElementById('flyingFish');
+        
+        // 游戏状态
+        let gameStage = 1; // 1: 选择萝卜或纸巾, 2: 选择萝卜、纸巾或真棒
+        let lastChoice = '';
+        
+        // 初始化事件监听
+        function initEventListeners() {
+            // 为选项按钮添加点击事件
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.addEventListener('click', handleOptionClick);
+            });
+        }
+        
+        // 处理选项点击
+        function handleOptionClick(e) {
+            const choice = e.target.dataset.option;
+            
+            if (gameStage === 1) {
+                // 第一阶段：选择萝卜或纸巾
+                handleStage1(choice);
+            } else if (gameStage === 2) {
+                // 第二阶段：选择萝卜、纸巾或真棒
+                handleStage2(choice);
+            }
+        }
+        
+        // 随机选择小猫要靠近的物品（50%概率）
+        function getRandomItemChoice() {
+            return Math.random() < 0.5 ? 'carrot' : 'tissue';
+        }
+        
+        // 处理第一阶段选择
+        function handleStage1(choice) {
+            lastChoice = choice;
+            
+            // 随机决定小猫靠近哪个物品
+            const randomChoice = getRandomItemChoice();
+            
+            // 移动小猫图片
+            moveCat(randomChoice);
+            
+            // 切换到第二阶段
+            gameStage = 2;
+            
+            // 重新生成按钮选项
+            updateButtons(choice);
+        }
+        
+        // 处理第二阶段选择
+        function handleStage2(choice) {
+            if (choice === 'goodjob') {
+                // 选择了"真棒"，显示小鱼干提示
+                showFishTreat();
+                
+                // 2秒后重置游戏
+                setTimeout(() => {
+                    resetGame();
+                }, 2000);
+            } else if (choice === lastChoice) {
+                // 选择了相同的选项，继续互动
+                // 随机决定小猫靠近哪个物品
+                const randomChoice = getRandomItemChoice();
+                moveCat(randomChoice);
+            }
+        }
+        
+        // 移动小猫图片
+        function moveCat(target) {
+            if (target === 'carrot') {
+                // 移动到萝卜图片旁边（左下方）
+                catContainer.style.transform = 'translate(-100px, 150px)';
+            } else {
+                // 移动到纸巾图片旁边（右下方）
+                catContainer.style.transform = 'translate(100px, 150px)';
+            }
+        }
+        
+        // 更新按钮选项
+        function updateButtons(choice) {
+            // 清空现有按钮
+            optionsElement.innerHTML = '';
+            
+            // 添加用户选择的选项按钮
+            const choiceBtn = document.createElement('button');
+            choiceBtn.className = 'option-btn';
+            choiceBtn.dataset.option = choice;
+            choiceBtn.textContent = choice === 'carrot' ? '萝卜' : '纸巾';
+            optionsElement.appendChild(choiceBtn);
+            
+            // 添加"真棒"按钮
+            const goodJobBtn = document.createElement('button');
+            goodJobBtn.className = 'option-btn';
+            goodJobBtn.dataset.option = 'goodjob';
+            goodJobBtn.textContent = '真棒';
+            optionsElement.appendChild(goodJobBtn);
+            
+            // 为新按钮添加事件监听
+            choiceBtn.addEventListener('click', handleOptionClick);
+            goodJobBtn.addEventListener('click', handleOptionClick);
+        }
+        
+        // 重置游戏
+        function resetGame() {
+            // 重置游戏状态
+            gameStage = 1;
+            lastChoice = '';
+            
+            // 重置小猫位置
+            catContainer.style.transform = 'translate(0, 0)';
+            
+            // 重置动画元素
+            flyingFish.style.display = 'none';
+            
+            // 重置按钮选项
+            optionsElement.innerHTML = '';
+            
+            // 重新添加初始按钮
+            const carrotBtn = document.createElement('button');
+            carrotBtn.className = 'option-btn';
+            carrotBtn.dataset.option = 'carrot';
+            carrotBtn.textContent = '萝卜';
+            optionsElement.appendChild(carrotBtn);
+            
+            const tissueBtn = document.createElement('button');
+            tissueBtn.className = 'option-btn';
+            tissueBtn.dataset.option = 'tissue';
+            tissueBtn.textContent = '纸巾';
+            optionsElement.appendChild(tissueBtn);
+            
+            // 为新按钮添加事件监听
+            carrotBtn.addEventListener('click', handleOptionClick);
+            tissueBtn.addEventListener('click', handleOptionClick);
+        }
+        
+        // 显示小鱼飞行动画
+        function showFishTreat() {
+            // 重置小鱼干的初始位置
+            flyingFish.style.transform = 'translate(0, 0) rotate(0deg)';
+            flyingFish.style.opacity = '1';
+            
+            // 显示飞行动画小鱼
+            flyingFish.style.display = 'block';
+            
+            // 强制重排，确保动画能正常触发
+            flyingFish.offsetWidth;
+            
+            // 获取小猫容器的位置信息
+            const catRect = catContainer.getBoundingClientRect();
+            
+            // 获取小鱼干的初始位置
+            const fishRect = flyingFish.getBoundingClientRect();
+            
+            // 计算小猫位置的中心点
+            const catCenterX = catRect.left + catRect.width / 2;
+            const catCenterY = catRect.top + catRect.height / 2;
+            
+            // 计算小鱼干需要移动的距离
+            const moveX = catCenterX - (fishRect.left + fishRect.width / 2);
+            const moveY = catCenterY - (fishRect.top + fishRect.height / 2);
+            
+            // 设置小鱼干的移动动画
+            flyingFish.style.transform = `translate(${moveX}px, ${moveY}px) rotate(360deg)`;
+            flyingFish.style.opacity = '0';
+            
+            // 1秒后隐藏飞行动画小鱼
+            setTimeout(() => {
+                flyingFish.style.display = 'none';
+            }, 1000);
+        }
+        
+        // 初始化游戏
+        function initGame() {
+            // 初始化欢迎页面点击事件
+            welcomeScreen.addEventListener('click', hideWelcomeScreen);
+            
+            // 初始化游戏事件
+            initEventListeners();
+        }
+        
+        // 隐藏欢迎页面
+        function hideWelcomeScreen() {
+            welcomeScreen.classList.add('hidden');
+        }
+        
+        // 页面加载完成后初始化游戏
+        window.addEventListener('DOMContentLoaded', initGame);
+    </script>
+</body>
+</html>
